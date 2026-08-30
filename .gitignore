@@ -6,3 +6,7 @@ data/
 checkpoints/
 *.pt
 *.pth
+*.egg-info/
+build/
+dist/
+tmp/
