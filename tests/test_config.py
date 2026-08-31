@@ -1,7 +1,7 @@
-"""Tests for llm.config."""
+"""Tests for llms_from_scratch.config."""
 import pytest
 
-from llm.config import GPTConfig, gpt2_medium_config, gpt2_small_config, tiny_config
+from llms_from_scratch.config import GPTConfig, gpt2_medium_config, gpt2_small_config, tiny_config
 
 def test_field_values_are_stored():
     cfg = GPTConfig(vocab_size=100, context_length=16, emb_dim=32, n_heads=4, n_layers=1)

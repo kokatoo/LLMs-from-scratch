@@ -1,6 +1,6 @@
 """Minimal usage demo: config + BPE tokenizer."""
-from llm.config import tiny_config
-from llm.tokenizer import BpeTokenizer
+from llms_from_scratch.config import tiny_config
+from llms_from_scratch.tokenizer import BpeTokenizer
 
 # --- config ---
 cfg = tiny_config()
@@ -31,3 +31,14 @@ tok3.train(corpus, num_merges=100)
 s = "the quick fox<|endoftext|>"
 print("special ids:    ", tok3.encode(s))
 print("special round-trip:", tok3.decode(tok3.encode(s)) == s)
+
+# --- multi-head causal attention ---
+import torch
+
+from llms_from_scratch.attention import MultiHeadAttention
+
+attn = MultiHeadAttention(cfg)
+x = torch.randn(2, 8, cfg.emb_dim)  # (batch, tokens, emb_dim)
+out = attn(x)
+print("attention in:   ", tuple(x.shape), "-> out:", tuple(out.shape))
+print("causal mask row 0:", attn.mask[0].tolist())

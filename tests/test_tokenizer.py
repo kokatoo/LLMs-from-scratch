@@ -1,9 +1,9 @@
-"""Tests for llm.tokenizer: byte vocab, encode/decode, BPE merges, specials."""
+"""Tests for llms_from_scratch.tokenizer: byte vocab, encode/decode, BPE merges, specials."""
 import itertools
 
 import pytest
 
-from llm.tokenizer import BpeTokenizer, get_stats, merge
+from llms_from_scratch.tokenizer import BpeTokenizer, get_stats, merge
 
 
 def _diverse_corpus() -> str:
