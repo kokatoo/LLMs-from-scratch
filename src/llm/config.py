@@ -1,4 +1,4 @@
-"""Model configuration (book ch4): one place for architecture hyperparameters."""
+"""Model configuration: one place for architecture hyperparameters."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -34,7 +34,7 @@ def tiny_config(vocab_size: int = 756, context_length: int = 64) -> GPTConfig:
 
 
 def gpt2_small_config() -> GPTConfig:
-    """GPT-2 small (book ch4 values; ~163M params with untied embeddings)."""
+    """GPT-2 small (~163M params with untied embeddings)."""
     return GPTConfig(
         vocab_size=50257,
         context_length=1024,

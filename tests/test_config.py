@@ -1,4 +1,4 @@
-"""Tests for llm.config (book ch4)."""
+"""Tests for llm.config."""
 import pytest
 
 from llm.config import GPTConfig, gpt2_medium_config, gpt2_small_config, tiny_config
