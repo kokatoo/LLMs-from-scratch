@@ -14,3 +14,28 @@ Candidates to evaluate (verify against the actual report before adopting):
 MLA-style latent attention, sparse attention for long context, and any
 architecture simplifications that cut compute per token. Keep the from-scratch
 spirit: understand, then implement ourselves.
+
+## Future: Kimi "Attention Residuals"
+
+**Reminder (user request):** also evaluate the **Attention Residuals** idea
+from Moonshot AI (Kimi): a residual connection tied to the attention
+mechanism ("selective memory") that reportedly improves compute efficiency
+~1.25x and training efficiency ~25% with <2% inference-latency increase.
+
+- [Attention Residuals (arXiv 2603.15031)](https://arxiv.org/abs/2603.15031)
+- [Explainers: Tencent Cloud / Zhihu write-ups on Attention Residuals](https://cloud.tencent.com.cn/developer/article/2680480)
+
+Verify against the paper before adopting; natural fit after the model is
+working (same review point as the DeepSeek V4 items).
+
+## Future: H-Neurons (hallucination-associated neurons)
+
+**Reminder (user request):** also look into **H-Neurons** — the finding that a
+tiny subset (~0.1%) of an LLM's neurons are associated with hallucinations,
+and that ablating them reduces hallucination. Relevant for the post-training /
+analysis phase (e.g., inspecting and abating neurons in our fine-tuned model).
+
+- [H-Neurons: On the Existence, Impact, and Origin of Hallucination-Associated Neurons in LLMs (arXiv 2512.01797)](https://arxiv.org/abs/2512.01797)
+- [HF paper page](https://huggingface.co/papers/2512.01797)
+
+Verify against the paper before adopting.
